@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Japan Dev blog: 3 URLs with spaces, plus 2 quick SEO wins</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#055eff;--navy:#031b4e;--teal:#57edd7;--ink:#252a31;--mute:#8e959f;--line:#eef0f3;--r:4px}
+*{box-sizing:border-box}body{margin:0;font-family:"Open Sans",Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+.wrap{max-width:820px;margin:0 auto;padding:48px 22px 80px}
+.tag{display:inline-block;font:600 12px "Source Sans 3",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);background:#eaf1ff;border-radius:var(--r);padding:3px 8px}
+h1{font-size:32px;line-height:1.25;color:var(--navy);margin:14px 0 8px}h2{color:var(--navy);font-size:21px;margin:44px 0 10px;padding-top:8px;border-top:3px solid var(--teal);display:inline-block}
+p.lead{font-size:17px;color:#4a515b}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0}th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}th{background:#f6f8fb;color:var(--navy);font-weight:600}
+code,pre{font-family:ui-monospace,Consolas,monospace;font-size:13px}code{background:#f1f3f5;padding:1px 5px;border-radius:var(--r)}
+pre{background:#0d0f12;color:#e8ecf1;padding:16px;border-radius:var(--r);overflow:auto}
+.bad{color:#c62828;font-weight:600}.ok{color:#1b7f5a;font-weight:600}
+.card{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:var(--r);padding:14px 16px;margin:14px 0;background:#fff}
+.n{font-size:34px;font-weight:700;color:var(--blue);line-height:1}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.grid .card{margin:0}
+@media(max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:26px}}
+footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+a{color:var(--blue)}
+</style></head><body><div class="wrap">
+<span class="tag">SEO fix kit · checked 5 Dec 2026</span>
+<h1>Three Japan Dev blog posts have spaces in their URLs</h1>
+<p class="lead">I crawled all 436 blog URLs in <code>/cdn/sitemaps/sitemap.xml</code>. The blog is in good shape (every post returns 200 and has a canonical and a meta description), but three slugs were saved with a space in them, and one of those is the newest post, the child vaccination guide.</p>
+
+<div class="grid">
+<div class="card"><div class="n">3</div>slugs with a literal space, in the sitemap and the canonical tag</div>
+<div class="card"><div class="n">316</div>of 436 posts have no <code>author</code> Person in their BlogPosting schema</div>
+<div class="card"><div class="n">151</div>titles over 60 characters, which Google usually cuts off</div>
+</div>
+
+<h2>1. The space-in-slug posts</h2>
+<table>
+<tr><th>Sitemap &amp; canonical URL</th><th>Clean URL someone would type or share</th></tr>
+<tr><td><code>/blog/<b>␣</b>japan-child-vaccination-schedule</code></td><td><code>/blog/japan-child-vaccination-schedule</code> → <span class="bad">404</span></td></tr>
+<tr><td><code>/blog/business-etiquette-starter-pack-tips-to-adjust<b>␣</b>to-japanese-corporate-life</code></td><td><code>…-to-adjust-to-japanese-corporate-life</code> → <span class="bad">404</span></td></tr>
+<tr><td><code>/blog/child-medical-expense-subsidy-in-japan<b>␣</b></code></td><td><code>/blog/child-medical-expense-subsidy-in-japan</code> → <span class="ok">200</span>, but the canonical points at the version with the trailing space</td></tr>
+</table>
+<p>Why it matters: a space is not valid in a URL, so every tool encodes it differently (<code>%20</code>, <code>+</code>, or drops it). Links pasted into Slack, Reddit or X usually lose the space and land on a 404, and Google sees a canonical that doesn't match the URL people link to. The vaccination guide went up on 17 Nov, so it's the one collecting links right now.</p>
+
+<h2>The fix (about 10 minutes)</h2>
+<div class="card"><b>Step 1.</b> In the CMS, re-save the three slugs trimmed, with the inner space turned into a hyphen. Then make the slug field do it on save:</div>
+<pre>// slug on save: trim, collapse whitespace to hyphens, lowercase
+const toSlug = (s) =&gt; s.trim().toLowerCase().replace(/\s+/g, '-').replace(/-+/g, '-')</pre>
+<div class="card"><b>Step 2.</b> Keep the old encoded URLs working with a 301 (the site runs on Nuxt, so a small server middleware does it):</div>
+<pre>// server/middleware/blog-slug-redirect.ts
+export default defineEventHandler((event) =&gt; {
+  const path = decodeURIComponent(event.path.split('?')[0])
+  if (!path.startsWith('/blog/')) return
+  const slug = path.slice(6)
+  const clean = slug.trim().replace(/\s+/g, '-').replace(/-+/g, '-')
+  if (clean !== slug) return sendRedirect(event, '/blog/' + clean, 301)
+})</pre>
+<div class="card"><b>Step 3.</b> Regenerate the sitemap, then request indexing for the three clean URLs in Search Console.</div>
+
+<h2>2. Add the writer to the schema</h2>
+<p>120 posts already carry an <code>author</code> Person; 316 don't. Many of those are health, visa and money topics (OTC medicine, food poisoning, spouse visa), which Google's quality guidelines read more strictly. Since writers already get a byline and photo, the schema can say the same thing:</p>
+<pre>"author": {
+  "@type": "Person",
+  "name": "&lt;writer name&gt;",
+  "url": "https://japan-dev.com/blog/author/&lt;slug&gt;",
+  "sameAs": ["https://www.linkedin.com/in/&lt;writer&gt;"]
+}</pre>
+
+<h2>3. Long titles</h2>
+<p>151 of 436 titles run past 60 characters, so the end gets cut in search results. A quick win is putting the main keyword in the first 50 characters, and dropping the " | Japan Dev" suffix on the 15 long titles that have it (the logo already shows in results).</p>
+
+<h2>How I checked</h2>
+<p>Read-only: fetched the public sitemap, then each blog URL once (4 at a time), and read the <code>&lt;title&gt;</code>, meta description, canonical and JSON-LD. Nothing else was touched. Happy to send the full CSV.</p>
+
+<footer>Unsolicited concept by <a href="https://dhruvpaleja.vercel.app">Dhruv Paleja</a>, not affiliated with Japan Dev. All data from public pages on 5 Dec 2026.</footer>
+</div></body></html>
