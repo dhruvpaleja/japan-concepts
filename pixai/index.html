@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Higanya: turning 3,476 anime views into PixAI sign-ups</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--p:#8d54ff;--p2:#9535ea;--pink:#ea79f1;--ink:#16141c;--mute:#6b6878;--line:#ece8f5;--soft:#f6f2ff;--r:14px}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,"Noto Sans JP",sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:52px 22px 80px}
+.pill{display:inline-block;font-size:12px;font-weight:600;color:var(--p2);background:var(--soft);border-radius:999px;padding:4px 12px}
+h1{font-size:34px;line-height:1.2;margin:14px 0 10px;letter-spacing:-.02em}h1 span{background:linear-gradient(90deg,var(--p),var(--pink));-webkit-background-clip:text;color:transparent}
+h2{font-size:22px;margin:46px 0 12px;letter-spacing:-.01em}
+.lead{font-size:17px;color:#45424f}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0}
+.s{border:1px solid var(--line);border-radius:var(--r);padding:16px}.s b{display:block;font-size:28px;color:var(--p)}.s small{color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--mute);font-weight:500}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:14px 0}
+.card h3{margin:0 0 6px;font-size:16px}.n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--p);color:#fff;font-size:13px;font-weight:700;margin-right:8px}
+.ja{color:var(--mute);font-size:13px}
+code{background:var(--soft);padding:1px 6px;border-radius:6px;font-size:13px}
+.hook{background:var(--soft);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:14px}
+footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}a{color:var(--p2)}
+@media(max-width:680px){.stats{grid-template-columns:1fr 1fr}h1{font-size:27px}}
+</style></head><body><div class="wrap">
+<span class="pill">Growth teardown · 5 Dec 2026</span>
+<h1>ひがんやへようこそ is great. <span>Its YouTube pages don't send anyone to PixAI.</span></h1>
+<p class="lead">PixAI's original short anime went up on 31 Oct–9 Nov. I looked at the three episode pages on the PixAI公式 channel the way a growth engineer would: where does a viewer go next?</p>
+<div class="stats">
+<div class="s"><b>3,476</b><small>views across 3 episodes, a month in</small></div>
+<div class="s"><b>36.3K</b><small>channel subscribers</small></div>
+<div class="s"><b>0</b><small>links to pixai.art in the 3 descriptions</small></div>
+<div class="s"><b>ja only</b><small>caption tracks, on a product used in 15+ languages</small></div>
+</div>
+<table>
+<tr><th>Episode</th><th>Length</th><th>Views (5 Dec)</th><th>Link to PixAI in description</th><th>Captions</th></tr>
+<tr><td>第1話「おかしなお客様」</td><td>3:00</td><td>2,033</td><td>none</td><td>ja</td></tr>
+<tr><td>第2話「言うことを聞かない二本のしっぽ」</td><td>1:44</td><td>624</td><td>none</td><td>ja</td></tr>
+<tr><td>第3話「おばあちゃんへのお手紙」</td><td>2:12</td><td>819</td><td>none</td><td>ja</td></tr>
+</table>
+<p>Each description ends with the X campaign line (share a scene, Amazon gift card draw), but with no link to the campaign post or to PixAI itself. The anime exists to show what PixAI can make, so the missing step is "now make your own".</p>
+
+<h2>Five experiments, smallest first</h2>
+<div class="card"><h3><span class="n">1</span>A "make your own guest" deep link in every description and pinned comment</h3>
+The web app already supports prefilled generator links (robots.txt lists <code>/generator/image?initialValues=</code>). Put one per episode, preset to that episode's guest (the demanding vampire, the zombie with a kitchen knife, the yuki-onna who sleeps in the freezer), tagged <code>utm_source=youtube&amp;utm_campaign=higanya&amp;utm_content=ep1</code>. Success metric: sign-ups and first generations per 1,000 views.</div>
+<div class="card"><h3><span class="n">2</span>English caption track + English description block</h3>
+Ready-to-paste English for the descriptions (my translation of the official synopses):
+<div class="hook"><b>Ep 1 — Strange Guests.</b> Mio has just been put in charge of Higanya. All she has is Grandma's "manual"... which turns out to contain nothing but words of encouragement. Then the guests arrive: a very demanding vampire, a zombie with a kitchen knife in its head, and a yuki-onna who wants to sleep in the freezer. Can Mio survive her first night?</div>
+<div class="hook"><b>Ep 2 — Two Tails That Won't Listen.</b> Mio's two tails have a mind of their own: wrapping around the bed, chasing balls of yarn, rolling her down the hallway. Luckily, Koginu remembers a trick Grandma once taught her.</div>
+<div class="hook"><b>Ep 3 — A Letter to Grandma.</b> Halloween is over, and Mio writes to Grandma about her first year at Higanya. So much was hard, and every bit of it is a memory she'll keep. The final episode.</div></div>
+<div class="card"><h3><span class="n">3</span>Six vertical cuts for Shorts, TikTok and Reels (EN + JA hooks)</h3>
+<div class="hook">"POV: your first guest is a vampire with a list of complaints" <span class="ja">／最初のお客様は、注文の多い吸血鬼</span></div>
+<div class="hook">"He checked in with a knife in his head. Mio: totally normal." <span class="ja">／包丁が刺さったまま、チェックイン</span></div>
+<div class="hook">"She asked for the freezer. Not a room. The freezer." <span class="ja">／雪女のご希望は、冷凍室</span></div>
+<div class="hook">"When your tails have their own plans" <span class="ja">／しっぽが言うことを聞かない</span></div>
+<div class="hook">"Grandma's manual had exactly zero instructions" <span class="ja">／マニュアルには励ましの言葉だけ</span></div>
+<div class="hook">"Made with PixAI. Make your own guest →" <span class="ja">／あなたのお客様も、PixAIで</span></div>
+Each closes on the same deep link as #1, so every cut is measurable.</div>
+<div class="card"><h3><span class="n">4</span>Thumbnail A/B</h3>YouTube's built-in Test &amp; Compare can run 3 thumbnails per episode. Ep 2 has a third of Ep 1's views at about half the length, so it's the cheapest place to learn whether the character close-up or the gag frame wins.</div>
+<div class="card"><h3><span class="n">5</span>Link the X campaign</h3>The descriptions mention the X share campaign but don't link the post. Linking it (and the PixAI web app) turns the gift-card draw into a tracked loop: watch → share → make.</div>
+
+<h2>How I checked</h2>
+<p>Public data only, read on 5 Dec 2026: the three YouTube watch pages (views, length, description, caption tracks), the PixAI公式 channel subscriber count, pixai.art/robots.txt and the Metanomaly news post of 11 Nov. Nothing was downloaded or re-uploaded.</p>
+<footer>Unsolicited concept by <a href="https://dhruvpaleja.vercel.app">Dhruv Paleja</a>, not affiliated with Metanomaly, Mewtant or PixAI. ひがんやへようこそ and PixAI belong to their owners.</footer>
+</div></body></html>
