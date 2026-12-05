@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>GaijinPot Shorts: three films cut for Shorts, plus an Expo ad</title>
+<meta property="og:title" content="GaijinPot Shorts: three films cut for Shorts, plus an Expo ad">
+<meta property="og:image" content="assets/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff4c6e;--ink:#383838;--body:#333;--mute:#8f8f8f;--band:#f6f6f6;--line:#e6e6e6;--xp:#ff028a;--xy:#ffed01}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Helvetica Neue",Helvetica,"Inter Tight",Arial,sans-serif;color:var(--body);background:#fff;font-size:16px;line-height:1.5}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+
+/* header: same structure as gaijinpot.com */
+.top{position:relative;padding:22px 24px 0;text-align:center}
+.top .icon{position:absolute;top:14px;width:26px;height:26px;color:var(--ink)}
+.top .search{left:18px}.top .menu{right:18px}
+.logo{display:inline-block;margin-top:6px}
+.logo svg{width:154px;height:34px;display:block}
+nav{margin:22px 0 0;font-weight:200;font-size:20px;color:var(--mute)}
+nav a{text-decoration:none;color:var(--mute)}
+nav a:hover{color:var(--pink)}
+nav span{margin:0 14px;color:#aaa}
+
+/* product sections: grey band + pink product label + heavy headline, as on their homepage */
+.band{background:var(--band);margin-top:40px;padding:48px 24px 64px}
+.hero{display:grid;grid-template-columns:300px minmax(0,1fr);gap:44px;align-items:start}
+.hero .intro{padding-top:6px}
+.hero h1{font-size:44px}
+.wrap{max-width:1180px;margin:0 auto}
+.label{color:var(--pink);font-size:16px;font-weight:400;margin:0 0 6px}
+h1,h2{font-weight:800;color:var(--ink);letter-spacing:-.02em;margin:0}
+h1{font-size:46px;line-height:1.0;max-width:620px}
+h2{font-size:42px;line-height:.96}
+.lede{font-size:20px;font-weight:300;line-height:1.3;color:var(--ink);max-width:560px;margin:16px 0 0}
+.btn{display:inline-block;border:1px solid var(--pink);border-radius:70px;padding:8px 25px;font-size:16px;font-weight:300;color:var(--ink);text-decoration:none;background:#fff;letter-spacing:.01em}
+.btn:hover{background:var(--pink);color:#fff}
+
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.wrap{max-width:1240px}
+.short video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#ddd;border-radius:6px}
+.short h3{font-size:24px;font-weight:800;color:#000;letter-spacing:-.04em;line-height:1;margin:18px 0 6px}
+.short p{margin:0 0 14px;font-weight:300;font-size:16px;line-height:1.35;color:var(--ink)}
+.short p a{color:var(--ink)}
+
+/* Expo: their banner's own pink/yellow language */
+.expo{background:var(--xp);color:var(--xy);padding:70px 24px 76px}
+.expo .wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:60px;align-items:center}
+.expo h2{color:var(--xy);font-weight:900;text-transform:uppercase;font-size:84px;line-height:.86;letter-spacing:-.045em}
+.expo p{color:#fff;font-size:20px;font-weight:300;line-height:1.35;max-width:520px;margin:22px 0 26px}
+.expo .when{font-weight:900;text-transform:uppercase;color:var(--xy);font-size:24px;line-height:1.05;letter-spacing:-.02em;margin:0}
+.expo video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:6px;background:#000}
+.expo .btn{background:var(--xy);border-color:var(--xy);color:var(--xp);font-weight:400}
+.expo .btn:hover{background:#fff;border-color:#fff}
+.expo small{display:block;color:#fff;opacity:.85;font-size:13px;margin-top:10px}
+
+/* first second, side by side */
+.first{padding:72px 24px 20px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px;max-width:760px}
+.pair figure{margin:0}
+.pair img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:6px;background:#eee}
+.pair figcaption{margin-top:12px;font-weight:300;font-size:16px;line-height:1.35;color:var(--ink)}
+.pair figcaption b{display:block;font-weight:800;color:#000;font-size:20px;letter-spacing:-.03em;margin-bottom:2px}
+
+.who{padding:64px 24px 80px}
+.who .wrap{border-top:1px solid var(--line);padding-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.who p{font-size:20px;font-weight:300;line-height:1.35;color:var(--ink);margin:12px 0 22px;max-width:520px}
+.who ul{list-style:none;margin:0;padding:0;font-weight:300;font-size:18px;line-height:1.5;color:var(--ink)}
+.who li{padding:10px 0;border-bottom:1px solid var(--line)}
+
+footer{background:#fff;border-top:1px solid var(--line);padding:26px 24px 40px;text-align:center;font-size:13px;font-weight:300;color:var(--mute)}
+footer nav{font-size:15px;margin:0 0 14px}
+footer nav span{margin:0 8px}
+
+@media (max-width:1100px){.hero{grid-template-columns:1fr;gap:30px}.hero h1{max-width:620px}}
+@media (max-width:900px){
+  .hero h1{font-size:34px}
+  nav{font-size:16px}nav span{margin:0 6px}
+  h1{font-size:34px}h2{font-size:32px}
+  .shelf{grid-template-columns:1fr;gap:44px;max-width:420px}
+  .expo .wrap{grid-template-columns:1fr;gap:34px}
+  .expo h2{font-size:56px}
+  .expo video{max-width:340px}
+  .who .wrap{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+  nav{font-size:14px;line-height:1.9}nav span{margin:0 4px}
+  .band{padding:44px 20px 56px;margin-top:30px}
+  .pair{gap:14px}
+}
+@media (prefers-reduced-motion:reduce){video{animation:none}}
+</style></head>
+<body>
+
+<header class="top">
+  <svg class="icon search" viewBox="0 0 25 25" aria-hidden="true"><path fill="currentColor" d="M21.6 20.3L18.3 17c1.3-1.5 2.1-3.5 2.1-5.6 0-4.7-3.8-8.5-8.5-8.5s-8.5 3.8-8.5 8.5 3.8 8.5 8.5 8.5c1.6 0 3.2-.5 4.5-1.3l3.4 3.4 1.8-1.7zM5.9 11.4c0-3.3 2.7-6 6-6s6 2.7 6 6-2.7 6-6 6-6-2.7-6-6z"/></svg>
+  <a class="logo" href="https://gaijinpot.com/" aria-label="GaijinPot"><svg fill="#383838" xmlns="http://www.w3.org/2000/svg" width="154" height="34" aria-hidden="true" viewBox="0 0 150.95 32.47"> <g><path d="M53.47,5.75H47.36V.54h6.11Zm-6.11,1.8h6.11V26.22H47.36Z"></path> <path d="M62.67,26.22c0,4.71-1.87,6.25-6.18,6.25H53.4v-5h1.22c1.26,0,1.94-.4,1.94-1.73V7.55h6.11Zm0-20.47H56.56V.54h6.11Z"></path> <path d="M71.88,5.75H65.77V.54h6.11Zm-6.11,1.8h6.11V26.22H65.77Z"></path> <path d="M74.76,7.55h5.93V10.1h.07A7.07,7.07,0,0,1,86.62,7c6.22,0,6.73,4.53,6.73,7.23v12H87.23v-9c0-2.55.29-5.14-3-5.14-2.3,0-3.31,1.94-3.31,4V26.22H74.76Z"></path> <path d="M96.22.54h12.19c4.79,0,9.28,2.19,9.28,8.27,0,6.37-3.63,8.85-9.28,8.85h-5.5v8.56H96.22Zm6.69,11.94h4.5c2.08,0,3.59-.87,3.59-3.2s-1.54-3.38-3.59-3.38h-4.5Z"></path> <path d="M151,11.51h-3.78V20c0,1.48.87,1.8,2.2,1.8.5,0,1-.07,1.58-.07v4.5c-1.11,0-2.23.18-3.34.18-5.22,0-6.55-1.51-6.55-6.59v-8.3H138v-4h3.09V1.9h6.11V7.55H151Z"></path> <path d="M44.56,26.22v-2h0v-11C44.55,8,40.27,7,35.85,7a12.24,12.24,0,0,0-5.93,1.3,5.7,5.7,0,0,0-2.91,5h5.71A2.74,2.74,0,0,1,35.78,11c1.26,0,2.95.54,2.95,1.94,0,1.15-.58,1.51-1.62,1.73-4.24.86-10.86.39-10.86,6.47,0,3.85,2.8,5.65,6.37,5.65a8.4,8.4,0,0,0,6.14-2.31v1.78h5.79ZM34.92,23c-1.37,0-2.56-.61-2.56-2.12s1.15-2.05,2.52-2.38,2.91-.46,3.78-1C38.8,21.32,37.83,23,34.92,23Z"></path> <path d="M24.67,12.15H13.88v5h4.68C18.2,19.45,16,21,12.66,21c-4.32,0-6-3.81-6-7.62s1.65-7.63,6-7.63c2.7,0,4.85,1.33,5.07,3.53h6.69C23.81,2.84,18.12,0,12.8,0,5,0,0,5.93,0,13.38S5,26.76,12.8,26.76a9.27,9.27,0,0,0,6.07-2.17v1.64h5.8Z"></path></g><path d="M138.27,16.92A10.28,10.28,0,1,1,128,6.64,10.28,10.28,0,0,1,138.27,16.92Z" style="fill:#ff4c6e;"></path></svg></a>
+  <svg class="icon menu" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5h18v2.4H3zm0 5.8h18v2.4H3zm0 5.8h18V19H3z"/></svg>
+  <nav aria-label="GaijinPot sections"><a href="https://jobs.gaijinpot.com/">Jobs</a><span>/</span><a href="https://study.gaijinpot.com/">Study</a><span>/</span><a href="https://travel.gaijinpot.com/">Travel</a><span>/</span><a href="https://apartments.gaijinpot.com/">Apartments</a><span>/</span><a href="https://events.gaijinpot.com/">Events</a><span>/</span><a href="https://health.gaijinpot.com/">Health</a><span>/</span><a href="https://blog.gaijinpot.com/">Blog</a></nav>
+</header>
+
+<main>
+<section class="band" aria-labelledby="shorts">
+  <div class="wrap hero">
+    <div class="intro">
+    <p class="label">GaijinPot Shorts</p>
+    <h1 id="shorts">Three of your films, cut for Shorts</h1>
+    <p class="lede">Each one opens on the line that makes people stay, with captions in your own type. Finished 1080&times;1920 files, ready to upload.</p>
+    </div>
+    <div class="shelf">
+      <article class="short">
+        <video src="videos/gaijinpot-cheese-short.mp4" poster="assets/poster-cheese.jpg" controls playsinline preload="metadata" muted autoplay loop></video>
+        <h3>The Cheese Guy</h3>
+        <p>30 seconds, cut from <a href="https://www.youtube.com/watch?v=HpHQdjgyV6Q">the Okinawa film</a> with 1.8M views. Opens on "I found no cheese at all."</p>
+        <a class="btn" href="videos/gaijinpot-cheese-short.mp4" download>Download MP4</a>
+      </article>
+      <article class="short">
+        <video src="videos/gaijinpot-bakery-short.mp4" poster="assets/poster-bakery.jpg" controls playsinline preload="metadata"></video>
+        <h3>Kyle's carrot cake</h3>
+        <p>Cut from <a href="https://www.youtube.com/watch?v=2i5wpkNfzOw">the bakery film</a> (143K views). Opens on three friends offering him a million yen each.</p>
+        <a class="btn" href="videos/gaijinpot-bakery-short.mp4" download>Download MP4</a>
+      </article>
+      <article class="short">
+        <video src="videos/gaijinpot-sword-short.mp4" poster="assets/poster-sword.jpg" controls playsinline preload="metadata"></video>
+        <h3>The temple-nail swordsmith</h3>
+        <p>Cut from <a href="https://www.youtube.com/watch?v=OlgEZx8AEP0">Johan's film</a>, with your English subtitles. Opens on 300 to 400-year-old nails from a temple in Nara.</p>
+        <a class="btn" href="videos/gaijinpot-sword-short.mp4" download>Download MP4</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="expo" aria-labelledby="expo">
+  <div class="wrap">
+    <div>
+      <h2 id="expo">GaijinPot Expo'26 ad</h2>
+      <p>Your Expo Shorts so far have between 18 and 170 views. This one says the date, the place and the free ticket inside four seconds, then ends on the ticket.</p>
+      <p class="when">Saturday December 12<br>Akiba Square Tokyo</p>
+      <p style="margin:26px 0 0"><a class="btn" href="videos/gaijinpot-expo26-ad.mp4" download>Download MP4</a></p>
+      <small>AI-generated concept, made in Google Flow. Captions and end card in your Expo artwork's colours.</small>
+    </div>
+    <video src="videos/gaijinpot-expo26-ad.mp4" poster="assets/poster-expo.jpg" controls playsinline preload="metadata"></video>
+  </div>
+</section>
+
+<section class="first" aria-labelledby="first">
+  <div class="wrap">
+    <p class="label">Why these open differently</p>
+    <h2 id="first">The first second decides the view</h2>
+    <p class="lede">The Cheese Guy film has 1.8M views on YouTube. The Short you cut from it has 5K. Here is how each one starts.</p>
+    <div class="pair">
+      <figure><img src="assets/theirs-first.jpg" alt="Opening frame of the current Cheese Guy Short: title text over John"><figcaption><b>Your Short today</b>Opens on the film title over "And I'm proud of Okinawa…", mid-thought. Cheese comes up at second 5.</figcaption></figure>
+      <figure><img src="assets/ours-first.jpg" alt="Opening frame of the new cut: a hook card and John speaking"><figcaption><b>This cut</b>Opens on "When I came here, I found no cheese at all. It was a cheese desert."</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="who" aria-labelledby="who">
+  <div class="wrap">
+    <div>
+      <p class="label">Who cut these</p>
+      <h2 id="who">Dhruv Paleja</h2>
+      <p>I edit short-form video and run UGC ads. Your channel already has years of strong films. I can turn that archive into ten finished Shorts a week, captioned in your type, ready to post.</p>
+      <a class="btn" href="mailto:dhruvpaleja19@gmail.com?subject=GaijinPot%20Shorts">Email Dhruv</a>
+    </div>
+    <ul>
+      <li>The three Shorts above: your footage, recut, captioned, loudness-matched for mobile</li>
+      <li>The Expo ad: generated in Google Flow, captioned and finished locally</li>
+      <li>Editing in Premiere, DaVinci Resolve and CapCut; 2 years of short-form</li>
+      <li><a href="https://dhruvpaleja.vercel.app">dhruvpaleja.vercel.app</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <nav aria-label="GaijinPot links"><a href="https://jobs.gaijinpot.com/">Jobs</a><span>/</span><a href="https://study.gaijinpot.com/">Study</a><span>/</span><a href="https://travel.gaijinpot.com/">Travel</a><span>/</span><a href="https://events.gaijinpot.com/">Events</a><span>/</span><a href="https://www.youtube.com/@GaijinPot">YouTube</a></nav>
+  Unsolicited concept by <a href="https://dhruvpaleja.vercel.app">Dhruv Paleja</a>, not affiliated with GaijinPot or GPlusMedia Inc. Films &copy; GPlusMedia Inc., recut only to show the edit. The Expo ad is AI-generated.
+</footer>
+</body></html>
