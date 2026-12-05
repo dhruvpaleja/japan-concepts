@@ -8,9 +8,10 @@
 a{color:inherit}
 .top{max-width:1180px;margin:0 auto;padding:26px 24px 8px}
 .k{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#777}
-h1{font-size:46px;line-height:1.08;margin:10px 0 10px;font-weight:600;max-width:980px}
+h1{font-size:40px;line-height:1.08;margin:10px 0 10px;font-weight:600;max-width:980px}
 .gain{font-size:20px;color:#333;margin:0 0 20px}
 .cmp{max-width:1180px;margin:0 auto;padding:0 24px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}.pair figure{margin:0;position:relative;border:1px solid #ddd;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.08)}.pair img{width:100%;display:block}
 .slider{position:relative;width:100%;aspect-ratio:1440/900;overflow:hidden;border:1px solid #ddd;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.08);user-select:none;cursor:ew-resize}
 .slider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
 .slider .b{clip-path:inset(0 50% 0 0)}
@@ -29,18 +30,16 @@ h1{font-size:46px;line-height:1.08;margin:10px 0 10px;font-weight:600;max-width:
 .go{display:inline-block;margin-top:6px;background:#111;color:#fff;text-decoration:none;padding:14px 22px;letter-spacing:.12em;text-transform:uppercase;font-size:14px}
 ul.do{margin:0;padding-left:18px}ul.do li{margin:6px 0}
 footer{text-align:center;font-size:13px;color:#777;padding:30px 20px 50px}
-@media(max-width:900px){h1{font-size:32px}.row{grid-template-columns:1fr}}
+@media(max-width:900px){h1{font-size:30px}.row,.pair{grid-template-columns:1fr}}
 </style></head><body>
 <div class="top">
 <div class="k">For BULK HOMME · US homepage · concept by Dhruv Paleja</div>
-<h1>A US shopper on bulkhomme.com/us sees no headline, no product and no buy button on the first screen. Tap Contact and a Chinese "page not found" opens.</h1>
-<p class="gain">Rebuilt: what it is, why it's different and where to buy it, all on the first screen. Drag to compare.</p>
+<h1>Your US homepage has no headline, no product and no buy button on the first screen.</h1>
+<p class="gain">Rebuilt in your look: headline, product and an Amazon button above the fold. <a href="rebuild.html">Open the rebuilt page →</a></p>
 </div>
-<div class="cmp"><div class="slider" id="s">
-<span class="lab l">Today</span><span class="lab r">Rebuilt</span>
-<img src="assets/after.png" alt="Rebuilt US homepage first screen">
-<img class="b" src="assets/before.jpg" alt="Current US homepage first screen">
-<div class="handle" id="h"></div>
+<div class="cmp"><div class="pair">
+<figure><span class="lab l">Today</span><img src="assets/before.jpg" alt="Current US homepage first screen"></figure>
+<figure><span class="lab r">Rebuilt</span><a href="rebuild.html"><img src="assets/after.png" alt="Rebuilt US homepage first screen"></a></figure>
 </div></div>
 
 <div class="row">
@@ -63,9 +62,4 @@ footer{text-align:center;font-size:13px;color:#777;padding:30px 20px 50px}
 </div>
 
 <footer>Unsolicited concept by <a href="https://dhruvpaleja.vercel.app">Dhruv Paleja</a>, not affiliated with BULK HOMME Co., Ltd. Product photos and copy © BULK HOMME, used only to show the redesign. Not an official BULK HOMME site.</footer>
-<script>
-const s=document.getElementById('s'),h=document.getElementById('h'),b=s.querySelector('.b');let d=false;
-function set(x){const r=s.getBoundingClientRect();let p=Math.max(0,Math.min(1,(x-r.left)/r.width));h.style.left=p*100+'%';b.style.clipPath=`inset(0 ${100-p*100}% 0 0)`}
-s.addEventListener('pointerdown',e=>{d=true;set(e.clientX)});addEventListener('pointerup',()=>d=false);s.addEventListener('pointermove',e=>{if(d)set(e.clientX)});
-</script>
 </body></html>
